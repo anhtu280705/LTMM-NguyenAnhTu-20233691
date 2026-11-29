@@ -16,6 +16,6 @@ unsigned long long des_block(unsigned long long in, unsigned long long key, int 
         l=t;
         if(show) printf("  vong %d K:%012llx L:%08x R:%08x\n",i+1,ki,l,r);
     }
-    kq=((unsigned long long)l<<32)|r;
+    kq=((unsigned long long)r<<32)|l;
     return des_perm(kq,DES_IP1,64,64);
 }

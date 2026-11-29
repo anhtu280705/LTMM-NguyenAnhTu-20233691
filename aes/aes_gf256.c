@@ -1,7 +1,7 @@
 #include "aes.h"
 
 unsigned char aes_xtime(unsigned char a){
-    return (a&0x80)?(unsigned char)((a<<1)^0x13):(unsigned char)(a<<1);
+    return (a&0x80)?(unsigned char)((a<<1)^0x1b):(unsigned char)(a<<1);
 }
 
 unsigned char aes_mul(unsigned char a, unsigned char b){

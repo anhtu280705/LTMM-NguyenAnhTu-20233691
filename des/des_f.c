@@ -6,8 +6,8 @@ unsigned int des_f(unsigned int r, unsigned long long k){
     int i;
     for(i=0;i<8;i++){
         int x=(int)((er>>(42-6*i))&0x3f);
-        int row=(x>>4)&3;
-        int col=x&15;
+        int row=((x>>4)&2)|(x&1);
+        int col=(x>>1)&15;
         out=(out<<4)|(unsigned int)DES_SBOX[i][row][col];
     }
     return out;

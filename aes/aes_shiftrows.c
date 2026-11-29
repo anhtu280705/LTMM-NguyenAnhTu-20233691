@@ -5,7 +5,7 @@ void aes_shiftrows(unsigned char st[16]){
     t=st[1]; st[1]=st[5]; st[5]=st[9]; st[9]=st[13]; st[13]=t;
     t=st[2]; st[2]=st[10]; st[10]=t;
     t=st[6]; st[6]=st[14]; st[14]=t;
-    t=st[3]; st[3]=st[7]; st[7]=st[11]; st[11]=st[15]; st[15]=t;
+    t=st[15]; st[15]=st[11]; st[11]=st[7]; st[7]=st[3]; st[3]=t;
 }
 
 void aes_inv_shiftrows(unsigned char st[16]){

@@ -10,5 +10,5 @@ unsigned int des_f(unsigned int r, unsigned long long k){
         int col=(x>>1)&15;
         out=(out<<4)|(unsigned int)DES_SBOX[i][row][col];
     }
-    return out;
+    return (unsigned int)des_perm(out,DES_P,32,32);
 }

@@ -4,7 +4,6 @@ int pkcs7_pad(const unsigned char *in, int len, unsigned char *out){
     int i, pad;
     for(i=0;i<len;i++) out[i]=in[i];
     pad=16-(len%16);
-    if(pad==16) pad=0;
     for(i=0;i<pad;i++) out[len+i]=(unsigned char)pad;
     return len+pad;
 }

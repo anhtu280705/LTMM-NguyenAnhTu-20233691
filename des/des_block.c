@@ -10,7 +10,7 @@ unsigned long long des_block(unsigned long long in, unsigned long long key, int 
     r=(unsigned int)(b&0xffffffffu);
     if(show) printf("  L0:%08x R0:%08x\n",l,r);
     for(i=0;i<16;i++){
-        unsigned long long ki=dec?sub[i]:sub[i];
+        unsigned long long ki=dec?sub[15-i]:sub[i];
         t=r;
         r=l^des_f(r,ki);
         l=t;

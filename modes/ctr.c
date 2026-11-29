@@ -11,6 +11,7 @@ int aes_ctr_crypt(const unsigned char *in, int len, unsigned char *out, const un
         take=len-16*b;
         if(take>16) take=16;
         for(i=0;i<take;i++) out[16*b+i]=in[16*b+i]^ks[i];
+        for(i=15;i>=0;i--){ ctr[i]++; if(ctr[i]!=0) break; }
     }
     return len;
 }

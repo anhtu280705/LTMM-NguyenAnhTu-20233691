@@ -25,7 +25,7 @@ void aes_dec_block(const unsigned char in[16], unsigned char out[16], const unsi
     int i,r;
     for(i=0;i<16;i++) out[i]=in[i];
     aes_addkey(out,rk+160);
-    for(r=1;r<=9;r++){
+    for(r=9;r>=1;r--){
         aes_inv_shiftrows(out);
         aes_inv_subbytes(out);
         aes_addkey(out,rk+16*r);

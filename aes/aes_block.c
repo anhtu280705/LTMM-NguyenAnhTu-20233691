@@ -12,7 +12,7 @@ void aes_enc_block(const unsigned char in[16], unsigned char out[16], const unsi
     for(r=1;r<=10;r++){
         aes_subbytes(out);
         aes_shiftrows(out);
-        aes_mixcols(out);
+        if(r<10) aes_mixcols(out);
         aes_addkey(out,rk+16*r);
         if(show){
             printf("  vong %d K:",r); pr16(rk+16*r);
